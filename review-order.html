@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Review Order - Foodies</title>
+<style>
+body { background:#0f172a; font-family:Arial,sans-serif; color:white; margin:0; padding:0; }
+.container{max-width:700px;margin:120px auto;padding:20px;background:#0f1a2b;border:2px solid #ffeb00;border-radius:20px;}
+h2{text-align:center;color:#ffeb3b;}
+.order-item{display:flex;justify-content:space-between;margin:10px 0;padding:8px;background:#1a202c;border-radius:10px;}
+.total{font-weight:bold;text-align:center;margin-top:15px;color:#ffd86b;font-size:18px;}
+.confirm-btn{display:block;margin:20px auto;padding:10px 20px;background:#f97316;color:white;border:none;border-radius:10px;font-weight:bold;cursor:pointer;}
+.confirm-btn:hover{background:#ea580c;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>مراجعة طلبك</h2>
+<div id="order-list"></div>
+<div class="total" id="order-total"></div>
+<button class="confirm-btn" onclick="goToClientInfo()">أدخل معلوماتك</button>
+</div>
+
+<script>
+// جلب الطلبات من localStorage
+let cart = JSON.parse(localStorage.getItem("restaurantCart")) || [];
+
+function renderOrder(){
+    const list = document.getElementById("order-list");
+    let total = 0;
+    list.innerHTML = "";
+    cart.forEach(item=>{
+        total += item.price*item.quantity;
+        list.innerHTML += `<div class="order-item"><span>${item.name} x ${item.quantity}</span><span>$${item.price*item.quantity}</span></div>`;
+    });
+    document.getElementById("order-total").innerText = "المجموع: $" + total;
+}
+
+function goToClientInfo(){
+    // الانتقال لصفحة Client Info
+    window.location.href = "client-info.html";
+}
+
+renderOrder();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,437 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Tahoma, sans-serif;
+}
+
+body {
+    background: #f8fafc;
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(6px);
+    color: white;
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links a {
+    color: white;
+    margin-left: 25px;
+    text-decoration: none;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #f97316;
+}
+
+/* Our Branches special color */
+.branches {
+    color: #f97316 !important;
+    font-weight: bold;
+}
+
+/* Nav actions (language + book) */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Language selector */
+.lang-select {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+
+/* Book Now button */
+.book-btn {
+    background: #f97316;
+    border: none;
+    padding: 10px 20px;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    margin-left: 25px;
+}
+
+.book-btn:hover {
+    background: #ea580c;
+    transform: translateY(-2px);
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding-top: 80px;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+    opacity: 0.9;
+}
+
+/* Hero Order Now button */
+.hero button {
+    background: #f97316;
+    border: none;
+    padding: 14px 32px;
+    color: white;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 8px 20px rgba(249,115,22,0.4);
+}
+
+.hero button:hover {
+    background: #ea580c;
+    transform: translateY(-3px);
+}
+
+/* ===== MENU PAGE ===== */
+.menu-hero {
+    padding-top: 120px;
+    text-align: center;
+    padding-bottom: 40px;
+    background: #0f172a;
+    color: white;
+}
+
+.menu-hero h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.menu-section {
+    padding: 50px;
+}
+
+.menu-section h2 {
+    margin-bottom: 25px;
+    color: #0f172a;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    text-align: center;
+}
+
+.food-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.food-card h3 {
+    padding: 15px;
+}
+
+.food-card:hover {
+    transform: translateY(-6px);
+}
+
+/* ===== POSTER MENU STYLE ===== */
+.menu-poster{
+  background:#020617;
+  padding:120px 20px 60px;
+  display:flex;
+  justify-content:center;
+}
+
+.poster-container{
+  width:900px;
+  background:#020617;
+  border:3px solid #facc15;
+  border-radius:18px;
+  padding:30px;
+  color:white;
+  box-shadow:0 25px 80px rgba(0,0,0,0.8);
+}
+
+.poster-header{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.poster-header h1{
+  color:#facc15;
+  font-size:48px;
+  letter-spacing:3px;
+}
+
+.poster-header p{
+  opacity:0.8;
+}
+
+.poster-top{
+  display:flex;
+  gap:25px;
+  margin-bottom:35px;
+}
+
+.poster-image img{
+  width:260px;
+  height:180px;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+.poster-list{
+  flex:1;
+}
+
+.poster-list h3{
+  color:#facc15;
+  margin-bottom:10px;
+}
+
+.poster-list ul{
+  list-style:none;
+}
+
+.poster-list li{
+  display:flex;
+  justify-content:space-between;
+  padding:8px 0;
+  border-bottom:1px dashed rgba(255,255,255,0.2);
+}
+
+.poster-middle{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.poster-circle{
+  text-align:center;
+}
+
+.poster-circle img{
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px dashed #facc15;
+  margin-bottom:10px;
+}
+
+.poster-center{
+  flex:1;
+}
+
+.poster-center h3{
+  text-align:center;
+  color:#facc15;
+  margin-bottom:10px;
+}
+
+.poster-center ul{
+  list-style:none;
+}
+
+.poster-center li{
+  display:flex;
+  justify-content:space-between;
+  padding:8px 0;
+  border-bottom:1px dashed rgba(255,255,255,0.2);
+}
+
+.form-title{
+    text-align: center;
+    color: #facc15;
+    margin-bottom: 20px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.offers-link {
+    color: #facc15;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background:#1e293b;
+    transition:0.3s;
+}
+
+.offers-link:hover {
+    background:#334155;
+    color:#ffeb3b;
+}
+
+.rating .star {
+  font-size: 24px;
+  cursor: pointer;
+  color: #ccc;
+  transition: 0.2s;
+}
+
+.rating .star.hovered,
+.rating .star.selected {
+  color: #facc15;
+}
+
+/* صفحة العروض مستعملة نفس CSS ديال menu.css */
+.menu-title {
+    text-align: center;
+    font-size: 38px;
+    color: #ffeb3b;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+.menu-frame {
+    width: calc(100% - 4cm);
+    margin: 100px auto 40px auto;
+    background: #0f172a;
+    border: 6px solid #ffeb00;
+    border-radius: 25px;
+    padding: 40px;
+}
+
+.menu-columns {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.column {
+    flex: 1;
+    min-width: 300px;
+}
+
+.category-title {
+    text-align: center;
+    font-size: 26px;
+    color: #ffeb3b;
+    margin: 35px 0 20px;
+    font-weight: bold;
+    border-bottom: 2px solid #ffeb00;
+    padding-bottom: 8px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    background: #0f1a2b;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    transition: 0.4s;
+}
+
+.menu-item:hover { transform: translateY(-6px); }
+.menu-item img { width:120px; height:120px; object-fit:cover; cursor:pointer; transition: transform 0.5s; }
+.menu-item img:hover { transform: scale(1.2); }
+.item-info { padding:10px 15px; color:white; flex:1; }
+.item-info h3 { margin:0 0 6px; font-size:20px; font-weight:bold; }
+.item-info p { margin:0 0 5px; font-size:14px; color:#cfd8dc; line-height:1.4; }
+.item-info .price { font-size:16px; font-weight:bold; color:#ffd86b; }
+.quantity-controls { margin-top:10px; display:flex; align-items:center; gap:8px; }
+.quantity-controls button { width:28px; height:28px; border-radius:50%; border:none; background:#f97316; color:white; font-weight:bold; cursor:pointer; transition:0.3s; }
+.quantity-controls button:hover { background:#ea580c; }
+.quantity-controls span { font-size:16px; font-weight:bold; width:25px; text-align:center; }
+.rating .star { font-size:24px; cursor:pointer; color:#ccc; transition:0.2s; }
+.rating .star.hovered, .rating .star.selected { color:#facc15; }
+
+/* Cart Modal */
+.cart-modal { display:none; position:fixed; top:80px; right:40px; width:300px; max-height:400px; overflow-y:auto; background:#1a202c; border:2px solid #ffeb00; border-radius:15px; padding:15px; color:white; z-index:1001; }
+.cart-modal h3 { margin-top:0; font-size:18px; text-align:center; color:#ffeb3b; }
+.cart-item { display:flex; justify-content:space-between; margin-bottom:8px; font-size:14px; }
+.cart-total { text-align:center; margin-top:10px; font-weight:bold; font-size:16px; color:#ffd86b; }
+
+/* Modal Image */
+.modal { display:none; position:fixed; z-index:999; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.9); justify-content:center; align-items:center; }
+.modal img { max-width:80%; max-height:80%; border-radius:20px; }
+.close { position:absolute; top:30px; right:40px; font-size:42px; color:white; cursor:pointer; }
+
+/* نجعل زر العروض يشبه زر menu */
+.menu-style-btn {
+    background: #f97316;
+    border: none;
+    padding: 10px 20px;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.menu-style-btn:hover {
+    background: #ea580c;
+    transform: translateY(-2px);
+}
+.nav-actions .book-btn {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: #f97316 !important;
+    border: none !important;
+    padding: 10px 20px !important;
+    color: white !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    font-weight: bold !important;
+    transition: 0.3s !important;
+}

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>العروض الخاصة — Foodies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --dark: #0a0a0a;
+    --dark2: #111111;
+    --dark3: #1a1a1a;
+    --white: #f5f0e8;
+    --gray: #888;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background: var(--dark); color: var(--white); font-family: 'Tajawal', sans-serif; overflow-x: hidden; }
+
+/* Navbar */
+.navbar {
+    position: fixed; top:0; width:100%;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(20px);
+    padding: 18px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+.logo { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--gold); letter-spacing: 2px; text-decoration: none; }
+.logo span { font-style: italic; }
+.nav-links { display: flex; gap: 35px; align-items: center; }
+.nav-links a { color: rgba(245,240,232,0.6); text-decoration: none; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; transition: 0.3s; }
+.nav-links a:hover, .nav-links a.active { color: var(--gold); }
+.nav-actions { display: flex; align-items: center; gap: 16px; }
+.cart-nav-btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 20px;
+    border: 1px solid rgba(201,168,76,0.4);
+    background: transparent; color: var(--gold);
+    font-family: 'Tajawal', sans-serif; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: 0.4s; text-decoration: none;
+    position: relative; overflow: hidden;
+}
+.cart-nav-btn::before { content: ''; position: absolute; inset: 0; background: var(--gold); transform: translateX(-100%); transition: 0.4s; z-index: 0; }
+.cart-nav-btn:hover::before { transform: translateX(0); }
+.cart-nav-btn:hover { color: var(--dark); }
+.cart-nav-btn span { position: relative; z-index: 1; }
+.cart-badge { background: #ef4444; color: white; font-size: 10px; width: 16px; height: 16px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; position: relative; z-index: 1; }
+
+/* Hero */
+.hero {
+    height: 60vh; min-height: 400px;
+    position: relative; display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+}
+.hero-bg {
+    position: absolute; inset: 0;
+    background:
+        linear-gradient(135deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.6) 50%, rgba(10,10,10,0.9) 100%),
+        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600') center/cover;
+}
+.hero-bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.1) 0%, transparent 70%); }
+.hero-content { position: relative; z-index: 2; text-align: center; animation: fadeUp 1s ease forwards; }
+@keyframes fadeUp { from { opacity:0; transform: translateY(30px); } to { opacity:1; transform: translateY(0); } }
+.hero-eyebrow { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; opacity: 0.8; }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(42px, 7vw, 90px); font-weight: 700; line-height: 1; color: var(--white); margin-bottom: 10px; }
+.hero h1 em { font-style: italic; color: var(--gold); }
+.hero-sub { font-size: 13px; color: rgba(245,240,232,0.4); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 30px; }
+
+/* عداد العرض */
+.countdown-wrap { display: flex; gap: 16px; justify-content: center; }
+.cdown-box { text-align: center; }
+.cdown-num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: var(--gold); display: block; line-height: 1; }
+.cdown-lbl { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: rgba(245,240,232,0.3); }
+.cdown-sep { font-size: 28px; color: var(--gold); opacity: 0.4; padding-top: 4px; }
+
+/* Divider */
+.divider { display: flex; align-items: center; gap: 20px; padding: 40px 60px 20px; max-width: 1400px; margin: 0 auto; opacity: 0.2; }
+.div-line { flex:1; height:1px; background: var(--gold); }
+.div-icon { color: var(--gold); font-size: 14px; }
+
+/* فلاتر */
+.filter-section { padding: 0 60px 30px; max-width: 1400px; margin: 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.filter-title { font-family: 'Playfair Display', serif; font-size: 18px; margin-left: 10px; }
+.filter-title em { color: var(--gold); font-style: italic; }
+.f-btn {
+    padding: 8px 22px;
+    border: 1px solid rgba(201,168,76,0.2); background: transparent;
+    color: rgba(245,240,232,0.4);
+    font-family: 'Tajawal', sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; transition: 0.3s; position: relative; overflow: hidden;
+}
+.f-btn::before { content: ''; position: absolute; inset: 0; background: var(--gold); transform: translateX(-100%); transition: 0.3s; z-index: 0; }
+.f-btn:hover::before, .f-btn.active::before { transform: translateX(0); }
+.f-btn:hover, .f-btn.active { color: var(--dark); border-color: var(--gold); }
+.f-btn span { position: relative; z-index: 1; }
+
+/* بطاقة العرض */
+.offers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1px; background: rgba(201,168,76,0.06); padding: 0 60px 60px; max-width: 1400px; margin: 0 auto; }
+
+.offer-card {
+    background: var(--dark2); position: relative; overflow: hidden;
+    transition: 0.4s; cursor: pointer;
+}
+.offer-card:hover { background: var(--dark3); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+.offer-card::before { content: ''; position: absolute; top:0; left:0; right:0; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); transform: scaleX(0); transition: 0.4s; }
+.offer-card:hover::before { transform: scaleX(1); }
+
+/* صورة البطاقة */
+.card-img { position: relative; height: 200px; overflow: hidden; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.75); transition: transform 6s ease; }
+.offer-card:hover .card-img img { transform: scale(1.08); }
+.card-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(10,10,10,0.9)); }
+
+/* badge الخصم */
+.discount-badge {
+    position: absolute; top: 16px; right: 16px;
+    background: var(--gold); color: var(--dark);
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700;
+    width: 60px; height: 60px; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    line-height: 1; z-index: 2;
+}
+.discount-badge small { font-family: 'Tajawal', sans-serif; font-size: 9px; letter-spacing: 1px; }
+
+/* badge النوع */
+.type-badge {
+    position: absolute; bottom: 16px; left: 16px;
+    padding: 3px 12px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    background: rgba(10,10,10,0.8); border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold); backdrop-filter: blur(10px); z-index: 2;
+}
+
+/* محتوى البطاقة */
+.card-body { padding: 20px 22px 22px; }
+.offer-name { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--white); margin-bottom: 6px; }
+.offer-desc { font-size: 13px; color: rgba(245,240,232,0.4); line-height: 1.6; margin-bottom: 14px; }
+
+/* السعر */
+.price-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.price-old { font-size: 14px; color: rgba(245,240,232,0.25); text-decoration: line-through; }
+.price-new { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--gold); }
+.price-unit { font-size: 11px; color: rgba(245,240,232,0.3); letter-spacing: 1px; }
+
+/* تقدير الوقت */
+.time-row { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; font-size: 12px; color: rgba(245,240,232,0.3); letter-spacing: 1px; }
+
+/* مكونات */
+.ingredients { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+.ing-tag { padding: 3px 10px; background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.15); font-size: 10px; letter-spacing: 1px; color: var(--gold); }
+
+/* زر الإضافة للسلة */
+.btn-add-cart {
+    width: 100%; padding: 13px;
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; transition: 0.4s;
+    position: relative; overflow: hidden;
+}
+.btn-add-cart::before { content: ''; position: absolute; inset: 0; background: var(--gold); transform: translateX(-100%); transition: 0.4s; z-index: 0; }
+.btn-add-cart:hover::before { transform: translateX(0); }
+.btn-add-cart:hover { color: var(--dark); }
+.btn-add-cart.added { border-color: #22c55e; color: #22c55e; }
+.btn-add-cart.added::before { background: #22c55e; }
+.btn-add-cart span { position: relative; z-index: 1; }
+
+/* بطاقة مميزة (كبيرة) */
+.offer-card.featured { grid-column: span 2; }
+.offer-card.featured .card-img { height: 280px; }
+.offer-card.featured .offer-name { font-size: 28px; }
+
+/* Toast */
+.toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--gold); color: var(--dark);
+    padding: 12px 28px; font-family: 'Tajawal', sans-serif;
+    font-size: 14px; font-weight: 700; letter-spacing: 1px;
+    z-index: 9999; transition: transform 0.4s ease;
+    white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* قسم الولاء */
+.loyalty-section { padding: 60px; max-width: 1400px; margin: 0 auto; }
+.loyalty-card {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 40px; display: flex; gap: 40px; align-items: center; flex-wrap: wrap;
+}
+.loyalty-left { flex: 1; min-width: 200px; }
+.loyalty-title { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 8px; }
+.loyalty-title em { color: var(--gold); font-style: italic; }
+.loyalty-desc { font-size: 14px; color: rgba(245,240,232,0.4); line-height: 1.7; }
+.loyalty-right { flex: 2; min-width: 280px; }
+.steps { display: flex; gap: 0; }
+.step { flex:1; text-align: center; padding: 20px 10px; background: rgba(255,255,255,0.02); border: 1px solid rgba(201,168,76,0.08); margin-right: 1px; }
+.step:last-child { margin-right: 0; }
+.step-icon { font-size: 28px; margin-bottom: 8px; display: block; }
+.step-num { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--gold); margin-bottom: 4px; }
+.step-lbl { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,240,232,0.3); }
+
+/* Footer */
+.footer { background: var(--dark2); border-top: 1px solid rgba(201,168,76,0.1); padding: 30px 60px; display: flex; justify-content: space-between; align-items: center; }
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--gold); letter-spacing: 2px; }
+.footer-copy { font-size: 11px; color: var(--gray); letter-spacing: 1px; }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { color: var(--gray); font-size: 12px; letter-spacing: 1px; text-decoration: none; text-transform: uppercase; transition: 0.3s; }
+.footer-links a:hover { color: var(--gold); }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media(max-width:900px){
+    .navbar { padding: 16px 20px; }
+    .nav-links { gap: 16px; }
+    .offers-grid { padding: 0 20px 40px; grid-template-columns: 1fr; }
+    .offer-card.featured { grid-column: span 1; }
+    .filter-section { padding: 0 20px 20px; }
+    .divider { padding: 30px 20px 15px; }
+    .loyalty-section { padding: 40px 20px; }
+    .footer { padding: 24px 20px; flex-direction: column; gap: 16px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+    <a href="index.html" class="logo">🍽️ <span>Foodies</span></a>
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.php">Menu</a>
+        <a href="offers.html" class="active">Offers</a>
+        <a href="Contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+        <a href="cart.php" class="cart-nav-btn">
+            <span>🛒 السلة</span>
+            <span class="cart-badge" id="cart-count">0</span>
+        </a>
+    </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+        <div class="hero-eyebrow">✦ عروض حصرية — Foodies ✦</div>
+        <h1>Special<br><em>Offers</em></h1>
+        <div class="hero-sub">وفّر أكثر — استمتع أكثر</div>
+        <!-- عداد تنازلي -->
+        <div class="countdown-wrap">
+            <div class="cdown-box"><span class="cdown-num" id="cd-h">00</span><div class="cdown-lbl">ساعة</div></div>
+            <div class="cdown-sep">:</div>
+            <div class="cdown-box"><span class="cdown-num" id="cd-m">00</span><div class="cdown-lbl">دقيقة</div></div>
+            <div class="cdown-sep">:</div>
+            <div class="cdown-box"><span class="cdown-num" id="cd-s">00</span><div class="cdown-lbl">ثانية</div></div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"><div class="div-line"></div><div class="div-icon">✦</div><div class="div-line"></div></div>
+
+<!-- فلاتر -->
+<div class="filter-section">
+    <div class="filter-title">تصفية <em>العروض</em></div>
+    <button class="f-btn active" onclick="filterOffers('all',this)"><span>الكل</span></button>
+    <button class="f-btn" onclick="filterOffers('meal',this)"><span>🍽️ وجبات</span></button>
+    <button class="f-btn" onclick="filterOffers('dessert',this)"><span>🍰 حلويات</span></button>
+    <button class="f-btn" onclick="filterOffers('juice',this)"><span>🍹 عصائر</span></button>
+    <button class="f-btn" onclick="filterOffers('combo',this)"><span>🎁 كومبو</span></button>
+</div>
+
+<!-- بطاقات العروض -->
+<div class="offers-grid" id="offers-grid">
+
+    <!-- عرض مميز -->
+    <div class="offer-card featured reveal" data-type="combo">
+        <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900" alt="كومبو فاميلي">
+            <div class="discount-badge">30%<small>خصم</small></div>
+            <div class="type-badge">🎁 كومبو فاميلي</div>
+        </div>
+        <div class="card-body">
+            <div class="offer-name">كومبو العائلة الكبير</div>
+            <div class="offer-desc">وجبة كاملة للعائلة — شخشوخة + كسكس + حلويات + عصيرين. الأفضل قيمة في قالمة!</div>
+            <div class="price-row">
+                <span class="price-old">3200 DA</span>
+                <span class="price-new">2240 DA</span>
+                <span class="price-unit">للعائلة</span>
+            </div>
+            <div class="time-row">⏱ وقت التحضير: 35 دقيقة</div>
+            <div class="ingredients">
+                <span class="ing-tag">شخشوخة</span>
+                <span class="ing-tag">كسكس</span>
+                <span class="ing-tag">حلويات</span>
+                <span class="ing-tag">×2 عصير</span>
+            </div>
+            <button class="btn-add-cart" onclick="addToCart({id:101,name:'كومبو العائلة الكبير',price:2240,type:'offer'})">
+                <span>➕ أضف للسلة</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- عرض 2 -->
+    <div class="offer-card reveal" data-type="meal">
+        <div class="card-img">
+            <img src="images/shakhshoukha.jpg" alt="شخشوخة">
+            <div class="discount-badge">20%<small>خصم</small></div>
+            <div class="type-badge">🍽️ وجبة</div>
+        </div>
+        <div class="card-body">
+            <div class="offer-name">شخشوخة بالدجاج</div>
+            <div class="offer-desc">الطبق التقليدي الأصيل بخصم خاص ليوم واحد فقط.</div>
+            <div class="price-row">
+                <span class="price-old">1100 DA</span>
+                <span class="price-new">880 DA</span>
+                <span class="price-unit">للشخص</span>
+            </div>
+            <div class="time-row">⏱ 20 دقيقة</div>
+            <div class="ingredients"><span class="ing-tag">دجاج</span><span class="ing-tag">صلصة تقليدية</span><span class="ing-tag">خبز</span></div>
+            <button class="btn-add-cart" onclick="addToCart({id:102,name:'شخشوخة بالدجاج — عرض',price:880,type:'offer'})">
+                <span>➕ أضف للسلة</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- عرض 3 -->
+    <div class="offer-card reveal" data-type="meal">
+        <div class="card-img">
+            <img src="images/couscous dj.jpg" alt="كسكس">
+            <div class="discount-badge">15%<small>خصم</small></div>
+            <div class="type-badge">🍽️ وجبة</div>
+        </div>
+        <div class="card-body">
+            <div class="offer-name">كسكس بالخروف</div>
+            <div class="offer-desc">كسكس بالخروف الفاخر مع الخضر الطازجة بسعر مخفض.</div>
+            <div class="price-row">
+                <span class="price-old">1200 DA</span>
+                <span class="price-new">1020 DA</span>
+                <span class="price-unit">للشخص</span>
+            </div>
+            <div class="time-row">⏱ 25 دقيقة</div>
+            <div class="ingredients"><span class="ing-tag">خروف</span><span class="ing-tag">خضر</span><span class="ing-tag">حمص</span></div>
+            <button class="btn-add-cart" onclick="addToCart({id:103,name:'كسكس بالخروف — عرض',price:1020,type:'offer'})">
+                <span>➕ أضف للسلة</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- عرض 4 -->
+    <div class="offer-card reveal" data-type="dessert">
+        <div class="card-img">
+            <img src="images/gateux.jpg" alt="حلويات">
+            <div class="discount-badge">25%<small>خصم</small></div>
+            <div class="type-badge">🍰 حلويات</div>
+        </div>
+        <div class="card-body">
+            <div class="offer-name">طبق الحلويات المختلط</div>
+            <div class="offer-desc">مقروظ + بان كيك + قلب اللوز في طبق واحد بسعر رائع.</div>
+            <div class="price-row">
+                <span class="price-old">800 DA</span>
+                <span class="price-new">600 DA</span>
+                <span class="price-unit">للطبق</span>
+            </div>
+            <div class="time-row">⏱ 15 دقيقة</div>
+            <div class="ingredients"><span class="ing-tag">مقروظ</span><span class="ing-tag">بان كيك</span><span class="ing-tag">قلب اللوز</span></div>
+            <button class="btn-add-cart" onclick="addToCart({id:104,name:'طبق الحلويات المختلط',price:600,type:'offer'})">
+                <span>➕ أضف للسلة</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- عرض 5 -->
+    <div class="offer-card reveal" data-type="juice">
+        <div class="card-img">
+            <img src="images/sitron.jpg" alt="عصائر">
+            <div class="discount-badge">2+1<small>مجانا</small></div>
+            <div class="type-badge">🍹 عصائر</div>
+        </div>
+        <div class="card-body">
+            <div class="offer-name">عرض العصائر — 2 + 1 مجاناً</div>
+            <div class="offer-desc">اطلب عصيرين واحصل على الثالث مجاناً! أي نوع تختاره.</div>
+            <div class="price-row">
+                <span class="price-old">1200 DA</span>
+                <span class="price-new">800 DA</span>
+                <span class="price-unit">×3 عصير</span>
+            </div>
+            <div class="time-row">⏱ 10 دقيقة</div>
+            <div class="ingredients"><span class="ing-tag">فراولة</span><span class="ing-tag">موز</span><span class="ing-tag">كوكتيل</span><span class="ing-tag">حامض</span></div>
+            <button class="btn-add-cart" onclick="addToCart({id:105,name:'عرض العصائر 2+1',price:800,type:'offer'})">
+                <span>➕ أضف للسلة</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- عرض 6 -->
+    <div class="offer-card reveal" data-type="combo">
+        <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600" alt="كومبو">
+            <div class="discount-badge">35%<small>خصم</small></div>
+            <div class="type-badge">🎁 كومبو</div>
+        </div>
+        <div class="card-body">
+            <div class="offer-name">كومبو الزوجين</div>
+            <div class="offer-desc">وجبتان + عصيران + حلوى للمشاركة. اللحظات الجميلة تستحق أكثر.</div>
+            <div class="price-row">
+                <span class="price-old">2400 DA</span>
+                <span class="price-new">1560 DA</span>
+                <span class="price-unit">للزوجين</span>
+            </div>
+            <div class="time-row">⏱ 30 دقيقة</div>
+            <div class="ingredients"><span class="ing-tag">×2 وجبة</span><span class="ing-tag">×2 عصير</span><span class="ing-tag">حلوى</span></div>
+            <button class="btn-add-cart" onclick="addToCart({id:106,name:'كومبو الزوجين',price:1560,type:'offer'})">
+                <span>➕ أضف للسلة</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- عرض 7 -->
+    <div class="offer-card reveal" data-type="meal">
+        <div class="card-img">
+            <img src="images/chawerma.jpg" alt="شورما">
+            <div class="discount-badge">10%<small>خصم</small></div>
+            <div class="type-badge">🍽️ وجبة</div>
+        </div>
+        <div class="card-body">
+            <div class="offer-name">شورما دجاج × 2</div>
+            <div class="offer-desc">شورما دجاج المقرمشة — اطلب اثنتين بخصم على الثانية.</div>
+            <div class="price-row">
+                <span class="price-old">1600 DA</span>
+                <span class="price-new">1440 DA</span>
+                <span class="price-unit">×2 شورما</span>
+            </div>
+            <div class="time-row">⏱ 15 دقيقة</div>
+            <div class="ingredients"><span class="ing-tag">دجاج</span><span class="ing-tag">خضر</span><span class="ing-tag">صوص</span></div>
+            <button class="btn-add-cart" onclick="addToCart({id:107,name:'شورما دجاج ×2 — عرض',price:1440,type:'offer'})">
+                <span>➕ أضف للسلة</span>
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<!-- قسم برنامج الولاء -->
+<div class="divider"><div class="div-line"></div><div class="div-icon">✦</div><div class="div-line"></div></div>
+
+<div class="loyalty-section reveal">
+    <div class="loyalty-card">
+        <div class="loyalty-left">
+            <div class="loyalty-title">برنامج<br><em>الولاء</em></div>
+            <div class="loyalty-desc">كل طلب يكسبك نقاط. كلما طلبت أكثر، كلما وفّرت أكثر مع Foodies.</div>
+        </div>
+        <div class="loyalty-right">
+            <div class="steps">
+                <div class="step">
+                    <span class="step-icon">🛒</span>
+                    <div class="step-num">1</div>
+                    <div class="step-lbl">اطلب</div>
+                </div>
+                <div class="step">
+                    <span class="step-icon">⭐</span>
+                    <div class="step-num">2</div>
+                    <div class="step-lbl">اكسب نقاط</div>
+                </div>
+                <div class="step">
+                    <span class="step-icon">🎁</span>
+                    <div class="step-num">3</div>
+                    <div class="step-lbl">استبدل</div>
+                </div>
+                <div class="step">
+                    <span class="step-icon">🏆</span>
+                    <div class="step-num">4</div>
+                    <div class="step-lbl">وفّر</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-logo">🍽️ Foodies</div>
+    <div class="footer-copy">© 2025 Foodies Restaurant — قالمة، الجزائر</div>
+    <div class="footer-links">
+        <a href="menu.php">Menu</a>
+        <a href="Contact.html">Contact</a>
+        <a href="register.php">حسابي</a>
+    </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast">✅ تمت الإضافة للسلة</div>
+
+<script>
+// ===== عداد تنازلي (ينتهي منتصف الليل) =====
+function updateCountdown(){
+    const now = new Date();
+    const end = new Date(now); end.setHours(23,59,59,0);
+    let diff = Math.floor((end - now) / 1000);
+    const h = Math.floor(diff/3600); diff %= 3600;
+    const m = Math.floor(diff/60);
+    const s = diff % 60;
+    document.getElementById('cd-h').innerText = String(h).padStart(2,'0');
+    document.getElementById('cd-m').innerText = String(m).padStart(2,'0');
+    document.getElementById('cd-s').innerText = String(s).padStart(2,'0');
+}
+setInterval(updateCountdown, 1000); updateCountdown();
+
+// ===== عداد السلة =====
+function updateCartCount(){
+    const cart = JSON.parse(localStorage.getItem('restaurantCart')||'[]');
+    const count = cart.reduce((s,i)=>s+i.quantity,0);
+    document.getElementById('cart-count').innerText = count;
+}
+updateCartCount();
+
+// ===== إضافة للسلة =====
+function addToCart(item){
+    let cart = JSON.parse(localStorage.getItem('restaurantCart')||'[]');
+    const idx = cart.findIndex(i=>i.id===item.id);
+    if(idx >= 0) cart[idx].quantity++;
+    else cart.push({...item, quantity:1});
+    localStorage.setItem('restaurantCart', JSON.stringify(cart));
+    updateCartCount();
+
+    // تغيير الزر
+    const btns = document.querySelectorAll('.btn-add-cart');
+    btns.forEach(btn=>{
+        if(btn.getAttribute('onclick').includes(item.id)){
+            btn.classList.add('added');
+            btn.querySelector('span').innerText = '✅ تمت الإضافة';
+            setTimeout(()=>{
+                btn.classList.remove('added');
+                btn.querySelector('span').innerText = '➕ أضف للسلة';
+            }, 2000);
+        }
+    });
+
+    // Toast
+    const toast = document.getElementById('toast');
+    toast.innerText = `✅ ${item.name} — أُضيف للسلة`;
+    toast.classList.add('show');
+    setTimeout(()=>toast.classList.remove('show'), 2500);
+}
+
+// ===== فلتر العروض =====
+function filterOffers(type, btn){
+    document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.offer-card').forEach(card=>{
+        if(type === 'all' || card.dataset.type === type){
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+
+// ===== Scroll Reveal =====
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{
+        if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'), i*80);
+    });
+}, {threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

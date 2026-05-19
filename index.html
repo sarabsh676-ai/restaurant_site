@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodies Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --dark: #0a0a0a;
+    --dark2: #111111;
+    --dark3: #1a1a1a;
+    --white: #f5f0e8;
+    --gray: #888;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Tajawal', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+}
+.cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top:0; left:0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+}
+.cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed; top:0; left:0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.35s ease;
+    opacity: 0.6;
+}
+.navbar {
+    position: fixed; top:0; width:100%;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(20px);
+    padding: 18px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--gold);
+    letter-spacing: 2px;
+}
+.logo span { font-style: italic; }
+.nav-links { display: flex; gap: 35px; align-items: center; }
+.nav-links a {
+    color: rgba(245,240,232,0.6);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-actions { display: flex; align-items: center; gap: 20px; }
+.lang-select {
+    padding: 7px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(201,168,76,0.3);
+    background: rgba(10,10,10,0.8);
+    color: var(--gold);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+}
+.lang-select option { background: var(--dark2); }
+.emp-btn {
+    padding: 10px 22px;
+    border: 1px solid rgba(201,168,76,0.4);
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.4s;
+    position: relative; overflow: hidden;
+}
+.emp-btn::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold);
+    transform: translateX(-100%);
+    transition: 0.4s;
+    z-index: 0;
+}
+.emp-btn:hover::before { transform: translateX(0); }
+.emp-btn:hover { color: var(--dark); }
+.emp-btn span { position: relative; z-index: 1; }
+.hero {
+    height: 100vh;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+}
+.hero-bg {
+    position: absolute; inset: 0;
+    background:
+        linear-gradient(135deg, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.5) 50%, rgba(10,10,10,0.88) 100%),
+        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600') center/cover;
+}
+.hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 50%, rgba(201,168,76,0.08) 0%, transparent 60%);
+}
+.hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    animation: fadeUp 1.2s ease forwards;
+}
+@keyframes fadeUp {
+    from { opacity:0; transform: translateY(40px); }
+    to   { opacity:1; transform: translateY(0); }
+}
+.hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    opacity: 0.8;
+}
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 8vw, 110px);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 10px;
+}
+.hero h1 em { font-style: italic; color: var(--gold); }
+.hero-sub {
+    font-size: 14px;
+    color: rgba(245,240,232,0.5);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 50px;
+}
+.hero-cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 18px 40px;
+    border: 1px solid rgba(201,168,76,0.5);
+    background: transparent;
+    color: var(--white);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px; font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.4s;
+    position: relative; overflow: hidden;
+}
+.hero-cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold);
+    transform: translateX(-100%);
+    transition: 0.4s; z-index: 0;
+}
+.hero-cta:hover::before { transform: translateX(0); }
+.hero-cta:hover { color: var(--dark); }
+.hero-cta span { position: relative; z-index: 1; }
+.scroll-hint {
+    position: absolute; bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(245,240,232,0.3);
+    font-size: 10px; letter-spacing: 3px;
+    animation: bounce 2s infinite;
+}
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+.scroll-arrow { width:1px; height:40px; background: linear-gradient(to bottom, transparent, var(--gold)); }
+.showcase {
+    padding: 0 60px 100px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2px;
+    max-width: 1400px; margin: 0 auto;
+}
+.showcase-main {
+    position: relative; overflow: hidden; height: 600px;
+}
+.showcase-main img {
+    width:100%; height:100%; object-fit:cover;
+    filter: brightness(0.85);
+    transition: transform 8s ease;
+}
+.showcase-main:hover img { transform: scale(1.05); }
+.showcase-main::after {
+    content:'';
+    position:absolute; inset:0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(10,10,10,0.8));
+}
+.showcase-side { display: grid; grid-template-rows: 1fr 1fr; gap: 2px; }
+.showcase-img { position: relative; overflow: hidden; }
+.showcase-img img {
+    width:100%; height:100%; object-fit:cover;
+    filter: brightness(0.75);
+    transition: transform 6s ease;
+}
+.showcase-img:hover img { transform: scale(1.08); }
+.img-label {
+    position: absolute; bottom:20px; right:20px;
+    background: rgba(10,10,10,0.8);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 8px 16px;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold);
+    backdrop-filter: blur(10px);
+}
+.features {
+    padding: 100px 60px;
+    max-width: 1400px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: rgba(201,168,76,0.1);
+}
+.feat-card {
+    background: var(--dark2);
+    padding: 50px 40px;
+    position: relative; overflow: hidden;
+    transition: 0.4s;
+}
+.feat-card::before {
+    content: '';
+    position: absolute; top:0; left:0; right:0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0); transition: 0.4s;
+}
+.feat-card:hover::before { transform: scaleX(1); }
+.feat-card:hover { background: var(--dark3); }
+.feat-icon { font-size: 36px; margin-bottom: 20px; display: block; }
+.feat-label {
+    font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); opacity: 0.7; margin-bottom: 12px;
+}
+.feat-value { font-size: 18px; font-weight: 500; line-height: 1.6; color: var(--white); }
+.divider {
+    display: flex; align-items: center; gap: 20px;
+    padding: 0 60px;
+    margin: 0 auto 80px;
+    max-width: 1400px;
+    opacity: 0.3;
+}
+.divider-line { flex:1; height:1px; background: var(--gold); }
+.divider-icon { color: var(--gold); font-size: 18px; }
+.welcome-section {
+    padding: 100px 60px;
+    max-width: 1400px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+.welcome-left h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 1.15; margin-bottom: 20px;
+}
+.welcome-left h2 em { color: var(--gold); font-style: italic; }
+.welcome-left p {
+    color: rgba(245,240,232,0.5);
+    font-size: 15px; line-height: 1.9;
+    margin-bottom: 40px;
+}
+.welcome-btns { display: flex; flex-direction: column; gap: 14px; }
+.w-btn {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 28px;
+    border: 1px solid rgba(201,168,76,0.3);
+    background: transparent;
+    color: var(--white);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px; font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.4s;
+    position: relative; overflow: hidden;
+}
+.w-btn::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold);
+    transform: translateX(-100%);
+    transition: 0.4s; z-index: 0;
+}
+.w-btn:hover::before { transform: translateX(0); }
+.w-btn:hover { color: var(--dark); border-color: var(--gold); }
+.w-btn span, .w-btn-icon { position: relative; z-index: 1; }
+.w-btn-icon { font-size: 22px; }
+.values-card {
+    background: var(--dark3);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 50px 40px;
+}
+.values-title { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 8px; }
+.values-sub {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); opacity: 0.7; margin-bottom: 35px;
+}
+.value-row {
+    display: flex; align-items: center; gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.value-row:last-child { border-bottom: none; }
+.value-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); opacity: 0.6; flex-shrink: 0; }
+.value-text { font-size: 14px; color: rgba(245,240,232,0.7); line-height: 1.5; }
+.value-text strong { color: var(--gold); display: block; font-size: 13px; margin-bottom: 2px; }
+.footer {
+    background: var(--dark2);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 40px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--gold); letter-spacing: 2px; }
+.footer-copy { font-size: 12px; color: var(--gray); letter-spacing: 1px; }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a {
+    color: var(--gray); font-size: 13px; letter-spacing: 1px;
+    text-decoration: none; text-transform: uppercase; transition: 0.3s;
+}
+.footer-links a:hover { color: var(--gold); }
+.reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+@media (max-width: 900px) {
+    .navbar { padding: 16px 24px; }
+    .nav-links { gap: 16px; }
+    .showcase { grid-template-columns: 1fr; padding: 0 20px 60px; }
+    .showcase-side { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .showcase-img { height: 200px; }
+    .features { grid-template-columns: 1fr; padding: 40px 20px; }
+    .welcome-section { grid-template-columns: 1fr; padding: 60px 20px; gap: 40px; }
+    .footer { flex-direction: column; gap: 20px; text-align: center; padding: 30px 20px; }
+    .divider { padding: 0 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<header class="navbar">
+    <div class="logo">🍽️ <span>Foodies</span></div>
+    <nav class="nav-links">
+        <a href="index.html" style="color:var(--gold)">Home</a>
+        <a href="menu.php">Menu</a>
+        <a href="offers.html">Offers</a>
+        <a href="Contact.html">Contact</a>
+       
+    </nav>
+    <div class="nav-actions">
+        <select class="lang-select" id="lang-select">
+            <option value="en">EN</option>
+            <option value="ar">AR</option>
+            <option value="fr">FR</option>
+        </select>
+        <button class="emp-btn" onclick="window.location.href='employee_login.php'">
+            <span>🔐 دخول الموظفين</span>
+        </button>
+        <button onclick="window.location.href='admin_login.php'" class="emp-btn">
+    <span>👑 الأدمن</span>
+</button>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+        <div class="hero-eyebrow">✦ قالمة، الجزائر ✦</div>
+        <h1>Taste<br><em>Foodies</em></h1>
+        <div class="hero-sub">Delicious food every day — every moment</div>
+        <a href="register.php" class="hero-cta">
+            <span>🍽️ إنشاء حساب الزبون</span>
+        </a>
+    </div>
+    <div class="scroll-hint">
+        <div class="scroll-arrow"></div>
+        <span>SCROLL</span>
+    </div>
+</section>
+
+<div class="showcase reveal">
+    <div class="showcase-main">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900" alt="Foodies">
+        <div class="img-label">Our Restaurant</div>
+    </div>
+    <div class="showcase-side">
+        <div class="showcase-img">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600" alt="Food">
+            <div class="img-label">Fine Dining</div>
+        </div>
+        <div class="showcase-img">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600" alt="Menu">
+            <div class="img-label">Our Menu</div>
+        </div>
+    </div>
+</div>
+
+<div class="features reveal">
+    <div class="feat-card">
+        <span class="feat-icon">🍽️</span>
+        <div class="feat-label">قائمتنا</div>
+        <div class="feat-value">أكلات تقليدية جزائرية أصيلة، وجبات مالحة، حلويات لذيذة وعصائر طازجة</div>
+    </div>
+    <div class="feat-card">
+        <span class="feat-icon">🚗</span>
+        <div class="feat-label">توصيل سريع</div>
+        <div class="feat-value">نوصّل طلبك في أسرع وقت ممكن مباشرة إلى باب منزلك في قالمة</div>
+    </div>
+    <div class="feat-card">
+        <span class="feat-icon">⭐</span>
+        <div class="feat-label">جودة عالية</div>
+        <div class="feat-value">مكونات طازجة يومياً، طهاة محترفون، وتجربة طعام لا تُنسى في كل مرة</div>
+    </div>
+</div>
+
+<div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-icon">✦</div>
+    <div class="divider-line"></div>
+</div>
+
+<div class="welcome-section reveal">
+    <div class="welcome-left">
+        <h2>أهلاً في<br><em>Foodies</em></h2>
+        <p>نحن مطعم قالمة الأول في تقديم أشهى الأكلات التقليدية الجزائرية بلمسة عصرية. من شخشوخة وكسكس إلى حلويات وعصائر — كل شيء بحب وجودة.</p>
+        <div class="welcome-btns">
+            <a href="menu.php" class="w-btn">
+                <span class="w-btn-icon">🍽️</span>
+                <span>استعرض القائمة الكاملة</span>
+            </a>
+            <a href="offers.html" class="w-btn">
+                <span class="w-btn-icon">🔥</span>
+                <span>العروض الخاصة اليوم</span>
+            </a>
+            <a href="Contact.html" class="w-btn">
+                <span class="w-btn-icon">📍</span>
+                <span>زرنا — قالمة، فيل</span>
+            </a>
+        </div>
+    </div>
+    <div class="values-card">
+        <div class="values-title">لماذا Foodies؟</div>
+        <div class="values-sub">Why Choose Us</div>
+        <div class="value-row">
+            <div class="value-dot"></div>
+            <div class="value-text"><strong>🥩 مكونات طازجة يومياً</strong>نختار أجود المواد الخام كل صباح</div>
+        </div>
+        <div class="value-row">
+            <div class="value-dot"></div>
+            <div class="value-text"><strong>👨‍🍳 طهاة محترفون</strong>خبرة سنوات في المطبخ الجزائري الأصيل</div>
+        </div>
+        <div class="value-row">
+            <div class="value-dot"></div>
+            <div class="value-text"><strong>🚗 توصيل سريع</strong>نصلك في أقل من 30 دقيقة داخل قالمة</div>
+        </div>
+        <div class="value-row">
+            <div class="value-dot"></div>
+            <div class="value-text"><strong>💰 أسعار معقولة</strong>جودة عالية بأسعار في متناول الجميع</div>
+        </div>
+        <div class="value-row">
+            <div class="value-dot"></div>
+            <div class="value-text"><strong>⭐ تقييم العملاء</strong>أكثر من 500 زبون راضٍ كل شهر</div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-logo">🍽️ Foodies</div>
+    <div class="footer-copy">© 2025 Foodies Restaurant — قالمة، الجزائر</div>
+    <div class="footer-links">
+        <a href="menu.html">Menu</a>
+        <a href="offers.html">Offers</a>
+        <a href="Contact.html">Contact</a>
+    </div>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX - 6 + 'px';
+    cursor.style.top  = e.clientY - 6 + 'px';
+    ring.style.left   = e.clientX - 18 + 'px';
+    ring.style.top    = e.clientY - 18 + 'px';
+});
+document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform='scale(2)'; ring.style.transform='scale(1.5)'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform='scale(1)'; ring.style.transform='scale(1)'; });
+});
+const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+        if(e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 100);
+    });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+const texts = {
+    en: { eyebrow:"✦ Guelma, Algeria ✦", h1_1:"Taste", h1_2:"Foodies", sub:"Delicious food every day — every moment", cta:"🍽️ Create Account", empBtn:"🔐 Employee Login" },
+    ar: { eyebrow:"✦ قالمة، الجزائر ✦", h1_1:"ذوق", h1_2:"Foodies", sub:"طعام لذيذ كل يوم — في كل لحظة", cta:"🍽️ إنشاء حساب الزبون", empBtn:"🔐 دخول الموظفين" },
+    fr: { eyebrow:"✦ Guelma, Algérie ✦", h1_1:"Savourez", h1_2:"Foodies", sub:"Une nourriture délicieuse chaque jour", cta:"🍽️ Créer un compte", empBtn:"🔐 Espace Employés" }
+};
+document.getElementById('lang-select').addEventListener('change', function() {
+    const t = texts[this.value];
+    document.querySelector('.hero-eyebrow').innerText = t.eyebrow;
+    document.querySelector('.hero h1').innerHTML = t.h1_1 + '<br><em>' + t.h1_2 + '</em>';
+    document.querySelector('.hero-sub').innerText = t.sub;
+    document.querySelector('.hero-cta span').innerText = t.cta;
+    document.querySelector('.emp-btn span').innerText = t.empBtn;
+});
+</script>
+</body>
+</html>
